@@ -1,0 +1,46 @@
+[project]
+name = "python-learning"
+version = "0.1.0"
+description = "16-week Python/FastAPI learning workspace"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic>=2.8",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["weeks", "projects"]
+pythonpath = ["projects/fastapi-starter", "projects/cli-tool"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/test_*.py" = ["ANN"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+explicit_package_bases = true
+mypy_path = "projects/fastapi-starter:projects/cli-tool:weeks/week01:weeks/week02:weeks/week03:weeks/week04"
+exclude = ["^\\.venv/"]
