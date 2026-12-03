@@ -10,14 +10,13 @@ def clamp(value: float, low: float, high: float) -> float:
 
 def word_count(text: str) -> dict[str, int]:
     """Case-insensitive word frequencies, split on whitespace. Hint: collections.Counter."""
-    counter = {}
+    counter: dict[str, int] = {}
     for lt in text.lower().split():
         if lt in counter:
             counter[lt] += 1
             continue
         counter[lt] = 1
     return counter
-
 
 
 def dedupe_preserve_order[T](items: Iterable[T]) -> list[T]:
@@ -35,7 +34,7 @@ def merge_dicts(*dicts: dict[str, int]) -> dict[str, int]:
 
 def group_by_length(words: list[str]) -> dict[int, list[str]]:
     """Map word length -> words of that length. Hint: dict.setdefault or defaultdict."""
-    grouped = {}
+    grouped: dict[int, list[str]] = {}
     for word in words:
         if len(word) in grouped:
             grouped[len(word)].append(word)
