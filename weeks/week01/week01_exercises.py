@@ -48,8 +48,8 @@ def group_by_length(words: list[str]) -> dict[int, list[str]]:
 def flatten(nested: list[list[int]]) -> list[int]:
     """Flatten one level using a comprehension. JS hint: arr.flat()."""
     flattened = []
-    for l in nested:
-        flattened.extend(l)
+    for lst in nested:
+        flattened.extend(lst)
     return flattened
 
 
