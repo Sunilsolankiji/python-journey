@@ -22,24 +22,41 @@ def word_count(text: str) -> dict[str, int]:
 
 def dedupe_preserve_order[T](items: Iterable[T]) -> list[T]:
     """Remove duplicates keeping first occurrence. Hint: dict.fromkeys."""
-    raise NotImplementedError
+    return list(dict.fromkeys(items))
 
 
 def merge_dicts(*dicts: dict[str, int]) -> dict[str, int]:
     """Merge left to right; later keys win. JS hint: {...a, ...b}."""
-    raise NotImplementedError
+    combined = {}
+    for d in dicts:
+        combined.update(d)
+    return combined
 
 
 def group_by_length(words: list[str]) -> dict[int, list[str]]:
     """Map word length -> words of that length. Hint: dict.setdefault or defaultdict."""
-    raise NotImplementedError
+    grouped = {}
+    for word in words:
+        if len(word) in grouped:
+            grouped[len(word)].append(word)
+            continue
+        grouped[len(word)] = [word]
+
+    return grouped
 
 
 def flatten(nested: list[list[int]]) -> list[int]:
     """Flatten one level using a comprehension. JS hint: arr.flat()."""
-    raise NotImplementedError
+    flattened = []
+    for l in nested:
+        flattened.extend(l)
+    return flattened
 
 
 def title_case(text: str) -> str:
     """'hello big world' -> 'Hello Big World' without str.title() quirks (split/join)."""
-    raise NotImplementedError
+    words = text.split()
+    new_words = []
+    for word in words:
+        new_words.append(word.capitalize())
+    return " ".join(new_words)
