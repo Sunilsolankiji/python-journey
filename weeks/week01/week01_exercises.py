@@ -5,12 +5,19 @@ from collections.abc import Iterable
 
 def clamp(value: float, low: float, high: float) -> float:
     """Return value limited to [low, high]. JS hint: Math.min(Math.max(v, lo), hi)."""
-    raise NotImplementedError
+    return min(max(value, low), high)
 
 
 def word_count(text: str) -> dict[str, int]:
     """Case-insensitive word frequencies, split on whitespace. Hint: collections.Counter."""
-    raise NotImplementedError
+    counter = {}
+    for lt in text.lower().split():
+        if lt in counter:
+            counter[lt] += 1
+            continue
+        counter[lt] = 1
+    return counter
+
 
 
 def dedupe_preserve_order[T](items: Iterable[T]) -> list[T]:
